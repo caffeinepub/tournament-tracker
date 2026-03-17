@@ -1,0 +1,172 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-design-and-apply-a-cohesive-visual-theme-for-the-app-use-a-bold-sporty-aesthetic-with-a-dark-navy-and-gold-color-palette-strong-typography-clean-card-based-layouts-and-subtle-trophy-medal-iconography-apply-the-theme-consistently-across-all-pages",
+      "featureTitle": "Design and apply a cohesive visual theme for the app: use a bold, sporty aesthetic with a dark navy and gold color palette, strong typography, clean card-based layouts, and subtle trophy/medal iconography. Apply the theme consistently across all pages.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-students-management-page-where-admins-can-view-all-students-in-a-searchable-sortable-list-add-new-students-via-a-form-edit-existing-student-details-and-delete-students",
+      "featureTitle": "Build a Students management page where admins can view all students in a searchable, sortable list, add new students via a form, edit existing student details, and delete students.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/StudentCard.tsx",
+        "frontend/src/components/StudentForm.tsx",
+        "frontend/src/pages/Students.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-tournaments-management-page-where-admins-can-view-all-tournaments-in-a-list-add-new-tournaments-via-a-form-edit-existing-tournament-details-and-delete-tournaments",
+      "featureTitle": "Build a Tournaments management page where admins can view all tournaments in a list, add new tournaments via a form, edit existing tournament details, and delete tournaments.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/TournamentCard.tsx",
+        "frontend/src/components/TournamentForm.tsx",
+        "frontend/src/pages/Tournaments.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-participation-records-page-where-admins-can-log-a-student-s-participation-in-a-tournament-selecting-student-and-tournament-from-dropdowns-enter-position-rank-score-and-notes-view-all-participation-records-in-a-filterable-list-and-delete-records",
+      "featureTitle": "Build a Participation Records page where admins can log a student's participation in a tournament (selecting student and tournament from dropdowns), enter position/rank, score, and notes, view all participation records in a filterable list, and delete records.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ParticipationForm.tsx",
+        "frontend/src/pages/Participations.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-student-profile-performance-history-view-that-shows-all-tournaments-a-specific-student-has-participated-in-along-with-their-rank-and-score-in-each-and-a-summary-of-total-participations-and-best-rank-achieved",
+      "featureTitle": "Build a Student Profile / Performance History view that shows all tournaments a specific student has participated in, along with their rank and score in each, and a summary of total participations and best rank achieved.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/StudentCard.tsx",
+        "frontend/src/pages/StudentProfile.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-tournament-detail-view-that-shows-all-students-who-participated-in-a-specific-tournament-their-ranks-and-scores-and-a-sorted-leaderboard-by-rank",
+      "featureTitle": "Build a Tournament Detail view that shows all students who participated in a specific tournament, their ranks and scores, and a sorted leaderboard by rank.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/TournamentCard.tsx",
+        "frontend/src/pages/TournamentDetail.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-dashboard-home-page-that-displays-summary-statistics-total-number-of-students-total-tournaments-total-participation-records-and-a-recent-activity-feed-showing-the-latest-5-participation-records-added",
+      "featureTitle": "Build a Dashboard home page that displays summary statistics: total number of students, total tournaments, total participation records, and a recent activity feed showing the latest 5 participation records added.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-render-a-trophy-medal-themed-banner-image-for-the-app-header-and-a-student-athlete-silhouette-icon-for-the-app-logo",
+      "featureTitle": "Generate and render a trophy/medal themed banner image for the app header and a student-athlete silhouette icon for the app logo.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Navigation.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Tournament Tracking App Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply cohesive visual theme with dark navy and gold color palette, bold typography, card-based layouts, and trophy/medal iconography",
+      "acceptanceCriteria": [
+        "All pages share a consistent color palette (dark navy background, gold accents)",
+        "Typography is bold and legible across headings and body text",
+        "Card-based layouts are used for listing students and tournaments",
+        "No raw unstyled HTML elements visible in the UI"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add custom CSS variables for dark navy (#0a1929, #1a2332) and gold (#d4af37, #f4d03f) color palette. Define bold typography scales using system fonts. Add base styles for card components with subtle shadows and rounded corners. Include utility classes for trophy/medal iconography (gold borders, circular accents)."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom colors (navy-dark, navy-base, gold-primary, gold-accent). Configure bold font weights (600, 700, 800) for headings. Add custom spacing and border-radius values for card layouts. Ensure theme is applied globally across all components."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build Students management page with searchable/sortable list, add/edit/delete functionality",
+      "acceptanceCriteria": [
+        "A table or card list displays all registered students",
+        "A search/filter input narrows the list by name or grade",
+        "An 'Add Student' button opens a form modal or inline form",
+        "Each student row/card has Edit and Delete actions",
+        "Changes reflect immediately in the list after submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Students.tsx",
+          "operation": "create",
+          "description": "Create Students page component that fetches all students using backend.allStudents(). Display students in card-based grid layout with name, grade, and contact info. Include search input for filtering by name or grade. Add 'Add Student' button that opens StudentForm modal. Each card includes Edit and Delete action buttons. Use theme colors (navy background, gold accents) and bold typography."
+        },
+        {
+          "path": "frontend/src/components/StudentForm.tsx",
+          "operation": "create",
+          "description": "Create StudentForm component (modal or inline) with fields for fullName (text), grade (text), and contactInfo (optional text). For new students, call backend.createStudent(). For editing, call backend.updateStudent() with student ID. Include form validation, submit button, and cancel action. Apply theme styling with gold accent buttons."
+        },
+        {
+          "path": "frontend/src/components/StudentCard.tsx",
+          "operation": "create",
+          "description": "Create StudentCard component displaying student name, grade, and contact info in a card layout with navy background and gold borders. Include Edit and Delete icon buttons. Emit events for edit and delete actions. Apply consistent card styling from theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /students that renders the Students page component. Wire into main navigation with 'Students' link."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build Tournaments management page with list view, add/edit/delete functionality",
+      "acceptanceCriteria": [
+        "A table or card list displays all tournaments with name, sport, date, and location",
+        "An 'Add Tournament' button opens a form modal or inline form",
+        "Each tournament row/card has Edit and Delete actions",
+        "Changes reflect immediately after submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Tournaments.tsx",
+          "operation": "create",
+          "description": "Create Tournaments page component that fetches all tournaments using backend.allTournaments(). Display tournaments in card-based grid with name, sport, date, and location. Add 'Add Tournament' button that opens TournamentForm modal. Each card includes Edit and Delete action buttons. Apply theme styling with navy and gold colors."
+        },
+        {
+          "path": "frontend/src/components/TournamentForm.tsx",
+          "operation": "create",
+          "description": "Create TournamentForm component (modal or inline) with fields for name (text), sport (text), date (date picker converted to bigint timestamp), and location (text). For new tournaments, call backend.createTournament(). For editing, call backend.updateTournament() with tournament ID. Include validation, submit button, and cancel action. Apply theme styling."
+        },
+        {
+          "path": "frontend/src/components/TournamentCard.tsx",
+          "operation": "create",
+          "description": "Create TournamentCard component displaying tournament name, sport, date (formatted from bigint), and location in a card layout with navy background and gold accents. Include Edit and Delete icon buttons. Emit events for edit and delete actions. Apply consistent card styling from theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /tournaments that renders the Tournaments page component. Wire into main navigation with 'Tournaments' link."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Build Participation Records page with form to log student participation and filterable list of all records",
+      "acceptanceCriteria": [
+        "A form allows selecting a student and a tournament from populated dropdowns",
+        "Position/rank, score, and notes fields are available in the form",
+        "All participation records are listed with student name, tournament name, rank, and score",
+        "Records can be filtered by student name or tournament name",
+        "Records can be deleted"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Participations.tsx",
+          "operation": "create",
+          "description": "Create Participations page component that fetches all participations using backend.allParticipationsByDate(), all students using backend.allStudents(), and all tournaments using backend.allTournaments(). Display an 'Add Participation' button that opens ParticipationForm. Show list of all participation records with student name, tournament name, position, score, and notes in card layout. Include search/filter input for student or tournament name. Each record card includes a Delete action button. Apply theme styling."
+        },
+        {
+          "path": "frontend/src/components/ParticipationForm.tsx",
+          "operation": "create",
+          "description": "Create ParticipationForm component (modal or inline) with dropdowns for student selection (populated from backend.allStudents()) and tournament selection (populated from backend.allTournaments()). Include fields for position (optional bigint), score (optional bigint), and notes (optional text). Call backend.createParticipation() on submit. Include validation, submit button, and cancel action. Apply theme styling with gold accent buttons."
+        },
+        {
+          "path": "frontend/src/components/ParticipationCard.tsx",
+          "operation": "create",
+          "description": "Create ParticipationCard component displaying student name, tournament name, position, score, and notes in a card layout with navy background and gold borders. Include Delete icon button. Emit event for delete action. Apply consistent card styling from theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /participations that renders the Participations page component. Wire into main navigation with 'Records' link."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build Student Profile view showing all tournaments a student participated in with performance summary",
+      "acceptanceCriteria": [
+        "Clicking a student navigates to or opens their profile view",
+        "The profile lists every tournament the student participated in with rank and score",
+        "A summary section shows total number of participations and best rank",
+        "A back/close action returns to the Students list"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/StudentProfile.tsx",
+          "operation": "create",
+          "description": "Create StudentProfile page component that accepts studentId as route parameter. Fetch student details using backend.getStudent(studentId) and all participations for that student using backend.getAllParticipationsForStudent(studentId). For each participation, fetch tournament details using backend.getTournament(tournamentId). Display student name and grade at top. Show summary section with total participations count and best rank achieved (minimum position value). List all tournaments in card layout with tournament name, date, position, and score. Include back button to return to /students. Apply theme styling with navy and gold colors."
+        },
+        {
+          "path": "frontend/src/components/StudentCard.tsx",
+          "operation": "modify",
+          "description": "Add click handler to StudentCard that navigates to /students/:studentId when the card (excluding Edit/Delete buttons) is clicked."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /students/:studentId that renders the StudentProfile page component with studentId parameter."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build Tournament Detail view showing all participating students with sorted leaderboard by rank",
+      "acceptanceCriteria": [
+        "Clicking a tournament navigates to or opens its detail view",
+        "All participating students are listed with name, rank, and score",
+        "The list is sorted by rank (ascending)",
+        "A back/close action returns to the Tournaments list"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/TournamentDetail.tsx",
+          "operation": "create",
+          "description": "Create TournamentDetail page component that accepts tournamentId as route parameter. Fetch tournament details using backend.getTournament(tournamentId) and all participations for that tournament using backend.getAllParticipationsForTournament(tournamentId). For each participation, fetch student details using backend.getStudent(studentId). Display tournament name, sport, date, and location at top. Show leaderboard of participating students sorted by position (ascending, nulls last) with student name, rank, and score in card layout. Include back button to return to /tournaments. Apply theme styling with navy and gold colors."
+        },
+        {
+          "path": "frontend/src/components/TournamentCard.tsx",
+          "operation": "modify",
+          "description": "Add click handler to TournamentCard that navigates to /tournaments/:tournamentId when the card (excluding Edit/Delete buttons) is clicked."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /tournaments/:tournamentId that renders the TournamentDetail page component with tournamentId parameter."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build Dashboard home page with summary statistics and recent activity feed",
+      "acceptanceCriteria": [
+        "Dashboard shows stat cards for total students, tournaments, and participations",
+        "A recent activity section lists the 5 most recently added participation records",
+        "Navigation links from the dashboard lead to Students, Tournaments, and Records pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create Dashboard page component that fetches backend.allStudents(), backend.allTournaments(), and backend.allParticipationsByDate(). Display three stat cards at top showing total count of students, tournaments, and participations. Below stats, show a 'Recent Activity' section listing the 5 most recent participation records (sorted by createdAt descending) with student name, tournament name, position, and score. Include navigation links/buttons to /students, /tournaments, and /participations. Apply theme styling with navy background, gold accent cards, and bold typography."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for / (root) that renders the Dashboard page component. Ensure Dashboard is set as the default home page and is accessible from main navigation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Display generated trophy/medal banner image in header and student-athlete logo icon in navigation",
+      "acceptanceCriteria": [
+        "The header banner image is displayed at the top of the app layout",
+        "The logo icon appears in the navigation/sidebar",
+        "Images are served as static assets from frontend/public/assets/generated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create Header component that displays the generated banner image (frontend/public/assets/generated/tournament-banner.dim_1200x300.png) at the top of the layout. Include app title 'TournaTrak' overlaid on or adjacent to the banner. Apply theme styling with navy and gold colors. Ensure the banner is responsive and maintains aspect ratio."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create Navigation component (sidebar or top nav) that displays the generated logo icon (frontend/public/assets/generated/app-logo.dim_128x128.png) alongside navigation links to Dashboard, Students, Tournaments, and Records pages. Apply theme styling with navy background and gold accents for active links."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate Header and Navigation components into the main App layout. Place Header at the top and Navigation either in a sidebar or below the header. Ensure the layout wraps all routed page components."
+        }
+      ]
+    }
+  ]
+}

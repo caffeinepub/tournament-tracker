@@ -1,0 +1,116 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T13:05:51.937Z",
+  "summary": "The diff implements most of the required features across backend and frontend. The backend covers CRUD for Students, Tournaments, and Participation Records. The frontend covers all major pages with a consistent dark navy/gold theme. However, several specific acceptance criteria have gaps: delete operations for Students and Tournaments are missing or explicitly broken in the frontend hooks; the Students and Tournaments card components lack delete actions; the required static image assets are referenced but not included in the diff; and the backend uses non-stable variable declarations raising persistence concerns.",
+  "missing_requirements": [
+    {
+      "requirement": "Students can be deleted (REQ-2 AC: Students can be listed, updated, and deleted)",
+      "reason": "The useDeleteStudent hook in useQueries.ts explicitly throws 'Delete student not supported by backend' and the backend main.mo shows no deleteStudent function. The StudentCard component has no delete button.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/components/StudentCard.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Tournaments can be deleted (REQ-3 AC: Tournaments can be listed, updated, and deleted)",
+      "reason": "The TournamentCard component shows no delete button. The diff does not show a deleteTournament backend function or a working useDeleteTournament frontend hook.",
+      "evidence": [
+        "frontend/src/components/TournamentCard.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Each student row/card has Edit and Delete actions (REQ-5 AC)",
+      "reason": "StudentCard only shows an Edit (Pencil) button. There is no Delete button or action on the student card.",
+      "evidence": [
+        "frontend/src/components/StudentCard.tsx"
+      ]
+    },
+    {
+      "requirement": "Each tournament row/card has Edit and Delete actions (REQ-6 AC)",
+      "reason": "TournamentCard only shows an Edit (Pencil) button. There is no Delete button or action on the tournament card.",
+      "evidence": [
+        "frontend/src/components/TournamentCard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Data persists across canister upgrades for Students",
+      "reason": "The backend uses 'let students = Map.empty<StudentID, Student>()' and 'var nextStudentId = 0' without stable keywords, so data will not survive canister upgrades.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Data persists across canister upgrades for Tournaments",
+      "reason": "The backend uses 'let tournaments = Map.empty<TournamentID, Tournament>()' and 'var nextTournamentId = 0' without stable keywords, so data will not survive canister upgrades.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Images are served as static assets from frontend/public/assets/generated (tournament-banner.dim_1200x300.png and app-logo.dim_128x128.png)",
+      "reason": "The Navigation component references these image paths, but neither image file appears in the diff as added files among the 26 added files described.",
+      "evidence": [
+        "frontend/src/components/Navigation.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Mobile-responsive hamburger navigation menu with open/close toggle",
+      "reason": "The Navigation component includes a mobile menu toggle with hamburger/X icons and a collapsible mobile nav. This was not requested in the build requirements.",
+      "evidence": [
+        "frontend/src/components/Navigation.tsx"
+      ]
+    },
+    {
+      "description": "Caffeine.ai footer attribution link",
+      "reason": "A footer with a branded link to caffeine.ai was added to the app layout. This was not requested in the build requirements.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Quick Action buttons section on Dashboard in addition to stat cards",
+      "reason": "The Dashboard page includes a Quick Actions section with large action buttons beyond what was specified. Only stat cards and recent activity feed were required.",
+      "evidence": [
+        "frontend/src/pages/Dashboard.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Navigation.tsx",
+    "frontend/src/components/ParticipationForm.tsx",
+    "frontend/src/components/StudentCard.tsx",
+    "frontend/src/components/StudentForm.tsx",
+    "frontend/src/components/TournamentCard.tsx",
+    "frontend/src/components/TournamentForm.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Dashboard.tsx",
+    "frontend/src/pages/Participations.tsx",
+    "frontend/src/pages/StudentProfile.tsx",
+    "frontend/src/pages/Students.tsx",
+    "frontend/src/pages/TournamentDetail.tsx",
+    "frontend/src/pages/Tournaments.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

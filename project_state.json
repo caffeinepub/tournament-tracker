@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Tournament tracking app to record and manage student participation in tournaments.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Wide banner with a dark navy background featuring golden trophy, laurel wreaths, and medal illustrations arranged in a decorative horizontal composition (tournament-banner.dim_1200x300.png)\n- Minimalist student-athlete silhouette icon in gold on a dark navy circular background (app-logo.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-design-and-apply-a-cohesive-visual-theme-for-the-app-use-a-bold-sporty-aesthetic-with-a-dark-navy-and-gold-color-palette-strong-typography-clean-card-based-layouts-and-subtle-trophy-medal-iconography-apply-the-theme-consistently-across-all-pages",
+      "title": "Design and apply a cohesive visual theme for the app: use a bold, sporty aesthetic with a dark navy and gold color palette, strong typography, clean card-based layouts, and subtle trophy/medal iconography. Apply the theme consistently across all pages.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-students-management-page-where-admins-can-view-all-students-in-a-searchable-sortable-list-add-new-students-via-a-form-edit-existing-student-details-and-delete-students",
+      "title": "Build a Students management page where admins can view all students in a searchable, sortable list, add new students via a form, edit existing student details, and delete students.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-tournaments-management-page-where-admins-can-view-all-tournaments-in-a-list-add-new-tournaments-via-a-form-edit-existing-tournament-details-and-delete-tournaments",
+      "title": "Build a Tournaments management page where admins can view all tournaments in a list, add new tournaments via a form, edit existing tournament details, and delete tournaments.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-participation-records-page-where-admins-can-log-a-student-s-participation-in-a-tournament-selecting-student-and-tournament-from-dropdowns-enter-position-rank-score-and-notes-view-all-participation-records-in-a-filterable-list-and-delete-records",
+      "title": "Build a Participation Records page where admins can log a student's participation in a tournament (selecting student and tournament from dropdowns), enter position/rank, score, and notes, view all participation records in a filterable list, and delete records.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-student-profile-performance-history-view-that-shows-all-tournaments-a-specific-student-has-participated-in-along-with-their-rank-and-score-in-each-and-a-summary-of-total-participations-and-best-rank-achieved",
+      "title": "Build a Student Profile / Performance History view that shows all tournaments a specific student has participated in, along with their rank and score in each, and a summary of total participations and best rank achieved.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-tournament-detail-view-that-shows-all-students-who-participated-in-a-specific-tournament-their-ranks-and-scores-and-a-sorted-leaderboard-by-rank",
+      "title": "Build a Tournament Detail view that shows all students who participated in a specific tournament, their ranks and scores, and a sorted leaderboard by rank.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-dashboard-home-page-that-displays-summary-statistics-total-number-of-students-total-tournaments-total-participation-records-and-a-recent-activity-feed-showing-the-latest-5-participation-records-added",
+      "title": "Build a Dashboard home page that displays summary statistics: total number of students, total tournaments, total participation records, and a recent activity feed showing the latest 5 participation records added.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-render-a-trophy-medal-themed-banner-image-for-the-app-header-and-a-student-athlete-silhouette-icon-for-the-app-logo",
+      "title": "Generate and render a trophy/medal themed banner image for the app header and a student-athlete silhouette icon for the app logo.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Track student tournament participation records",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add/manage student profiles",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add/manage tournament entries",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "View tournament results and student performance history",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement a backend data model and CRUD operations for Students. Each student record must include: unique ID, full name, grade/class, and contact information (optional).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement a backend data model and CRUD operations for Tournaments. Each tournament record must include: unique ID, tournament name, sport/category, date, and location.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement a backend data model and CRUD operations for Participation Records. Each record links a student to a tournament and captures: position/rank achieved, score or points (optional), and any notes or remarks.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Tournament Tracker",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

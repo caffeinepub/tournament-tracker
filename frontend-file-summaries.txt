@@ -1,0 +1,19 @@
+{
+  "frontend/src/index.css": "Global styles with dark navy and gold OKLCH color palette, Bebas Neue display font import, and utility classes for gold/navy theming.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with custom gold/navy color tokens, Bebas Neue display font family, and card/gold shadow utilities.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for students, tournaments, and participations — covering create, read, update operations with proper cache invalidation.",
+  "frontend/src/App.tsx": "Main app with TanStack Router setup, all routes (dashboard, students, student profile, tournaments, tournament detail, participations), shared layout with Navigation and footer.",
+  "frontend/src/components/Navigation.tsx": "Sticky header with banner image, logo, app title, and responsive nav links to all pages with active state highlighting.",
+  "frontend/src/pages/Dashboard.tsx": "Home dashboard showing stat cards for students/tournaments/participations counts and a recent activity feed of the 5 latest participation records.",
+  "frontend/src/pages/Students.tsx": "Students management page with search/filter, grid of StudentCards, and Add Student button that opens the StudentForm modal.",
+  "frontend/src/components/StudentCard.tsx": "Card component displaying student name, grade, contact info with edit button and click-to-profile navigation.",
+  "frontend/src/components/StudentForm.tsx": "Modal form for creating and editing students with fullName, grade, and optional contactInfo fields.",
+  "frontend/src/pages/StudentProfile.tsx": "Student profile page showing summary stats (total tournaments, best rank, top-3 finishes) and full tournament history sorted by rank.",
+  "frontend/src/pages/Tournaments.tsx": "Tournaments management page with search/filter, grid of TournamentCards, and Add Tournament button that opens TournamentForm modal.",
+  "frontend/src/components/TournamentCard.tsx": "Card component displaying tournament name, sport badge, date, and location with edit button and click-to-detail navigation.",
+  "frontend/src/components/TournamentForm.tsx": "Modal form for creating and editing tournaments with name, sport, date, and location fields.",
+  "frontend/src/pages/TournamentDetail.tsx": "Tournament detail page showing tournament info and a leaderboard of all participants sorted by rank with gold/silver/bronze styling.",
+  "frontend/src/pages/Participations.tsx": "Participation records page with search/filter, list of all records with student/tournament info, edit and delete actions.",
+  "frontend/src/components/ParticipationForm.tsx": "Modal form for logging and editing participation records with student/tournament dropdowns, position, score, and notes fields.",
+  "frontend/src/lib/utils.ts": "Utility functions including cn() for class merging, formatDate() for bigint timestamps, and formatRank() for ordinal rank display."
+}

@@ -1,0 +1,204 @@
+{
+  "kind": "build_request",
+  "title": "Tournament Tracking App for Student Participation Records",
+  "projectName": "TournaTrak",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Design and apply a cohesive visual theme for the app: use a bold, sporty aesthetic with a dark navy and gold color palette, strong typography, clean card-based layouts, and subtle trophy/medal iconography. Apply the theme consistently across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages share a consistent color palette (dark navy background, gold accents)",
+        "Typography is bold and legible across headings and body text",
+        "Card-based layouts are used for listing students and tournaments",
+        "No raw unstyled HTML elements visible in the UI"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a backend data model and CRUD operations for Students. Each student record must include: unique ID, full name, grade/class, and contact information (optional).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Students can be created with full name and grade/class",
+        "Students can be listed, updated, and deleted",
+        "Each student has a stable unique identifier",
+        "Data persists across canister upgrades"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a backend data model and CRUD operations for Tournaments. Each tournament record must include: unique ID, tournament name, sport/category, date, and location.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Tournaments can be created with name, sport/category, date, and location",
+        "Tournaments can be listed, updated, and deleted",
+        "Each tournament has a stable unique identifier",
+        "Data persists across canister upgrades"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a backend data model and CRUD operations for Participation Records. Each record links a student to a tournament and captures: position/rank achieved, score or points (optional), and any notes or remarks.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A participation record ties exactly one student to one tournament",
+        "Records store position/rank, optional score, and optional notes",
+        "Records can be created, read, updated, and deleted",
+        "Querying by student ID returns all tournaments that student participated in",
+        "Querying by tournament ID returns all students who participated in that tournament"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a Students management page where admins can view all students in a searchable, sortable list, add new students via a form, edit existing student details, and delete students.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A table or card list displays all registered students",
+        "A search/filter input narrows the list by name or grade",
+        "An 'Add Student' button opens a form modal or inline form",
+        "Each student row/card has Edit and Delete actions",
+        "Changes reflect immediately in the list after submission"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build a Tournaments management page where admins can view all tournaments in a list, add new tournaments via a form, edit existing tournament details, and delete tournaments.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A table or card list displays all tournaments with name, sport, date, and location",
+        "An 'Add Tournament' button opens a form modal or inline form",
+        "Each tournament row/card has Edit and Delete actions",
+        "Changes reflect immediately after submission"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Build a Participation Records page where admins can log a student's participation in a tournament (selecting student and tournament from dropdowns), enter position/rank, score, and notes, view all participation records in a filterable list, and delete records.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A form allows selecting a student and a tournament from populated dropdowns",
+        "Position/rank, score, and notes fields are available in the form",
+        "All participation records are listed with student name, tournament name, rank, and score",
+        "Records can be filtered by student name or tournament name",
+        "Records can be deleted"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build a Student Profile / Performance History view that shows all tournaments a specific student has participated in, along with their rank and score in each, and a summary of total participations and best rank achieved.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a student navigates to or opens their profile view",
+        "The profile lists every tournament the student participated in with rank and score",
+        "A summary section shows total number of participations and best rank",
+        "A back/close action returns to the Students list"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Build a Tournament Detail view that shows all students who participated in a specific tournament, their ranks and scores, and a sorted leaderboard by rank.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a tournament navigates to or opens its detail view",
+        "All participating students are listed with name, rank, and score",
+        "The list is sorted by rank (ascending)",
+        "A back/close action returns to the Tournaments list"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Build a Dashboard home page that displays summary statistics: total number of students, total tournaments, total participation records, and a recent activity feed showing the latest 5 participation records added.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows stat cards for total students, tournaments, and participations",
+        "A recent activity section lists the 5 most recently added participation records",
+        "Navigation links from the dashboard lead to Students, Tournaments, and Records pages"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Generate and render a trophy/medal themed banner image for the app header and a student-athlete silhouette icon for the app logo.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The header banner image is displayed at the top of the app layout",
+        "The logo icon appears in the navigation/sidebar",
+        "Images are served as static assets from frontend/public/assets/generated"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must reside in a single Motoko actor (backend/main.mo)",
+    "Do not use any external databases; use Motoko stable storage for persistence",
+    "Do not modify any files under frontend/src/hooks/ or frontend/src/components/ui"
+  ],
+  "nonGoals": [
+    "User authentication or role-based access control",
+    "Real-time updates or live score tracking",
+    "Email or SMS notifications",
+    "Multi-sport bracket/playoff bracket visualization",
+    "Mobile app or PWA functionality"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Wide banner with a dark navy background featuring golden trophy, laurel wreaths, and medal illustrations arranged in a decorative horizontal composition (tournament-banner.dim_1200x300.png)",
+      "Minimalist student-athlete silhouette icon in gold on a dark navy circular background (app-logo.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}
